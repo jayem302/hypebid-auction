@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
+use Illuminate\Support\Facades\Storage;
+
+class IdentityVerificationController extends Controller
+{
+    public function show()
+    {
+        $user = Auth::user();
+        
+        return Inertia::render('Verification/Upload', [
+            'user' => $user
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'id_photo' => 'required|image|mimes:jpeg,png,jpg|max:5120', // Max 5MB
+            'selfie_photo' => 'required|image|mimes:jpeg,png,jpg|max:5120',
+        ]);
+
+        $user = Auth::user();
+
+        // Save files to storage/app/public/verifications
+        $idPath = $request->file('id_photo')->store('verifications/ids', 'public');
+        $selfiePath = $request->file('selfie_photo')->store('verifications/selfies', 'public');
+
+        // Update user database
+        $user->update([
+            'id_photo_path' => $idPath,
+            'selfie_photo_path' => $selfiePath,
+            'verification_status' => 'pending',
+        ]);
+
+        return redirect()->back()->with('success', 'Your documents have been submitted for review.');
+    }
+}
