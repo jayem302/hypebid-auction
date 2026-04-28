@@ -96,17 +96,7 @@
                     <nav class="space-y-3">
                         <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Menu</p>
                         <a href="/auctions" class="block text-[14px] font-semibold text-gray-900 hover:text-blue-600 transition-colors py-1">Live Auctions</a>
-                        <template v-if="currentUser?.role === 'seller'">
-                            <a href="/dashboard" class="block text-[14px] font-medium text-gray-600 hover:text-gray-900 transition-colors">My Inventory</a>
-                        </template>
-                        <template v-if="currentUser?.role === 'bidder'">
-                            <a href="#" class="block text-[14px] font-medium text-gray-600 hover:text-gray-900 transition-colors">Watchlist</a>
-                        </template>
                     </nav>
-                </div>
-                <div v-if="!currentUser" class="p-5 border-t border-gray-100 bg-gray-50/50 space-y-2.5">
-                    <a href="/register" class="block w-full text-center text-[13px] font-semibold text-white bg-gray-900 hover:bg-black py-2.5 rounded-lg shadow-sm transition-colors">Create Account</a>
-                    <a href="/login" class="block w-full text-center text-[13px] font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 py-2.5 rounded-lg shadow-sm transition-colors">Sign In</a>
                 </div>
             </div>
         </div>
@@ -229,23 +219,37 @@
                             
                             <div class="mb-5" v-if="!isAuctionEnded">
                                 <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Current Highest Bid</p>
-                                <div class="text-3xl sm:text-4xl font-black text-blue-600 tracking-tighter leading-none">
+                                <div class="text-3xl sm:text-4xl font-black text-blue-600 tracking-tighter leading-none transition-all duration-300">
                                     ₱{{ formatMoney(auction.current_bid) }}
                                 </div>
                             </div>
 
                             <template v-if="isAuctionEnded">
-                                <div class="bg-green-50 border border-green-200 p-6 rounded-2xl text-center mb-2 shadow-sm animate-fade-up">
-                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner text-green-600">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                <div v-if="currentUser && auction.highest_bidder_id && Number(auction.highest_bidder_id) === Number(currentUser.id)" class="bg-white border-2 border-yellow-400/60 p-6 sm:p-8 rounded-2xl text-center mb-2 shadow-sm animate-fade-up">
+                                    <div class="w-12 h-12 bg-yellow-50 border border-yellow-200 rounded-full flex items-center justify-center mx-auto mb-4 text-yellow-600">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
                                     </div>
-                                    <h3 class="font-black text-green-900 text-[16px] tracking-tight mb-4">Bidding Concluded</h3>
+                                    <h3 class="font-black text-gray-900 text-xl tracking-tight mb-1">Congratulations!</h3>
+                                    <p class="text-[11px] font-bold text-yellow-600 uppercase tracking-widest mb-6">You won this auction</p>
                                     
-                                    <p class="text-[9px] font-bold text-green-700/80 uppercase tracking-widest mb-1">Winning Bid Amount</p>
-                                    <div class="text-4xl font-black text-green-600 tracking-tighter leading-none mb-4">
+                                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Your Winning Bid</p>
+                                    <div class="text-3xl font-black text-gray-900 tracking-tighter leading-none mb-6">
                                         ₱{{ formatMoney(auction.current_bid) }}
                                     </div>
-                                    <p class="text-green-700/80 text-[11px] font-medium leading-relaxed px-2">
+
+                                    <button @click="openClaimModal" class="w-full bg-gray-900 hover:bg-black text-white font-bold text-[13px] py-3.5 rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.1)] transition-all duration-300 transform active:scale-[0.98] outline-none">
+                                        Claim Your Item
+                                    </button>
+                                </div>
+
+                                <div v-else class="bg-white border border-gray-200 p-6 sm:p-8 rounded-2xl text-center mb-2 shadow-sm animate-fade-up">
+                                    <h3 class="font-black text-gray-900 text-[16px] tracking-tight mb-5">Auction Concluded</h3>
+                                    
+                                    <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1">Winning Bid Amount</p>
+                                    <div class="text-3xl font-black text-gray-800 tracking-tighter leading-none mb-4">
+                                        ₱{{ formatMoney(auction.current_bid) }}
+                                    </div>
+                                    <p class="text-gray-500 text-[11px] font-medium leading-relaxed px-2">
                                         This auction is officially closed. No further bids can be accepted.
                                     </p>
                                 </div>
@@ -264,7 +268,7 @@
                                     </div>
                                 </template>
                                 
-                                <template v-else-if="currentUser && currentUser.role === 'bidder' && (!currentUser.email_verified_at || currentUser.verification_status !== 'verified')">
+                                <template v-else-if="currentUser && currentUser.role === 'bidder' && (!currentUser.email_verified_at || (currentUser.verification_status !== 'verified' && currentUser.verification_status !== 'approved'))">
                                     <div class="bg-red-50/50 border border-red-100 p-5 rounded-2xl text-center mb-5 shadow-sm">
                                         <h3 class="font-black text-red-900 text-[14px] mb-1 tracking-tight">Account Unverified</h3>
                                         <p class="text-red-700 text-[11px] font-medium leading-relaxed px-2 mb-4">
@@ -300,35 +304,47 @@
                                 </template>
 
                                 <template v-else>
-                                    <div class="bg-[#fafafa] rounded-2xl p-4 mb-5 border border-gray-100">
+
+                                    <div v-if="userBidStatus === 'winning'" class="bg-blue-50 border border-blue-200 px-4 py-3.5 rounded-xl mb-5 flex items-center gap-3 shadow-sm animate-fade-in">
+                                        <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                        <span class="font-black text-[12.5px] text-blue-800 uppercase tracking-tight">You are currently the highest bidder.</span>
+                                    </div>
+
+                                    <div v-else-if="userBidStatus === 'outbid'" class="bg-red-50 border border-red-200 px-4 py-3.5 rounded-xl mb-5 flex items-center gap-3 shadow-[0_0_15px_rgba(239,68,68,0.15)] animate-fade-in">
+                                        <svg class="w-5 h-5 text-red-600 flex-shrink-0 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                        <span class="font-black text-[12.5px] text-red-800 uppercase tracking-tight">Someone outbid you! Bid again quickly!</span>
+                                    </div>
+
+                                    <div class="bg-[#fafafa] rounded-2xl p-4 mb-5 border border-gray-100 transition-all" :class="{'opacity-50 pointer-events-none': userBidStatus === 'winning'}">
                                         <div class="flex justify-between items-center mb-2.5 text-gray-500">
                                             <span class="font-medium text-[11px]">Next Required Bid</span>
-                                            <span class="font-bold text-gray-900">₱{{ formatMoney(auction.next_bid || (parseFloat(auction.current_bid) + parseFloat(auction.starting_bid * 0.1))) }}</span>
+                                            <span class="font-bold text-gray-900 transition-all">₱{{ formatMoney(calculateNextBid()) }}</span>
                                         </div>
                                         <div class="flex justify-between items-center mb-3 text-gray-500">
                                             <span class="font-medium text-[11px]">Buyer's Premium (10%)</span>
-                                            <span class="font-bold text-gray-900">+ ₱{{ formatMoney((auction.next_bid || (parseFloat(auction.current_bid) + parseFloat(auction.starting_bid * 0.1))) * 0.10) }}</span>
+                                            <span class="font-bold text-gray-900 transition-all">+ ₱{{ formatMoney(calculateNextBid() * 0.10) }}</span>
                                         </div>
                                         <div class="border-t border-gray-200/80 pt-2.5 flex justify-between items-center">
                                             <span class="font-black text-gray-950 text-[11px] uppercase tracking-wide">Total if you win</span>
-                                            <span class="font-black text-gray-950 text-base tracking-tight">₱{{ formatMoney((auction.next_bid || (parseFloat(auction.current_bid) + parseFloat(auction.starting_bid * 0.1))) * 1.10) }}</span>
+                                            <span class="font-black text-gray-950 text-base tracking-tight transition-all">₱{{ formatMoney(calculateNextBid() * 1.10) }}</span>
                                         </div>
                                     </div>
 
                                     <div>
                                         <button 
                                             @click="placeBid" 
-                                            :disabled="isProcessing"
-                                            class="w-full bg-gray-900 hover:bg-black text-white font-semibold text-[12px] sm:text-[13px] py-3 px-6 rounded-full shadow-[0_4px_14px_0_rgb(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.15)] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed group/btn transform active:scale-[0.98]"
+                                            :disabled="isProcessing || userBidStatus === 'winning'"
+                                            class="w-full bg-gray-900 hover:bg-black text-white font-semibold text-[12px] sm:text-[13px] py-3.5 px-6 rounded-full shadow-[0_4px_14px_0_rgb(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.15)] transition-all duration-300 flex items-center justify-center gap-2 disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed group/btn transform active:scale-[0.98]"
                                         >
-                                            <span v-if="isProcessing" class="flex items-center gap-2 tracking-wide font-bold">
+                                            <span v-if="userBidStatus === 'winning'" class="tracking-wide font-black">YOU HAVE THE HIGHEST BID</span>
+                                            <span v-else-if="isProcessing" class="flex items-center gap-2 tracking-wide font-black">
                                                 <svg class="animate-spin h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24">
                                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                                 </svg>
                                                 PROCESSING...
                                             </span>
-                                            <span v-else class="tracking-wide font-bold">PLACE BID ₱{{ formatMoney(auction.next_bid || (parseFloat(auction.current_bid) + parseFloat(auction.starting_bid * 0.1))) }}</span>
+                                            <span v-else class="tracking-wide font-black">PLACE BID ₱{{ formatMoney(calculateNextBid()) }}</span>
                                         </button>
                                         
                                         <p class="text-center text-[9px] text-gray-400 mt-3.5 font-bold uppercase tracking-widest flex items-center justify-center gap-1.5">
@@ -346,38 +362,124 @@
             </div>
         </main>
 
-        <footer class="bg-[#050505] text-white pt-16 pb-6 relative overflow-hidden animate-fade-in delay-300 mt-auto">
+        <footer class="bg-[#050505] text-white pt-20 pb-8 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gray-800 to-transparent"></div>
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-8 mb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-20">
                     <div class="md:col-span-12 lg:col-span-4 pr-0 lg:pr-12">
-                        <Link href="/" class="flex items-center gap-2.5 mb-5 outline-none group inline-flex">
-                            <div class="bg-white rounded-lg text-black h-7 px-2 flex items-center justify-center font-black shadow-sm group-hover:bg-gray-200 transition-colors">
-                                <span class="italic text-base">H</span>
+                        <Link href="/" class="flex items-center gap-2.5 mb-6 outline-none group inline-flex">
+                            <div class="bg-white rounded-lg text-black h-8 px-2.5 flex items-center justify-center font-black shadow-sm group-hover:bg-gray-200 transition-colors">
+                                <span class="italic text-lg">H</span>
                             </div>
-                            <span class="text-lg font-black tracking-tight text-white">HYPE<span class="text-blue-500">BID</span></span>
+                            <span class="text-xl font-black tracking-tight text-white">HYPE<span class="text-blue-500">BID</span></span>
                         </Link>
-                        <p class="text-gray-400 text-[12px] leading-relaxed mb-6 font-medium">
+                        <p class="text-gray-400 text-[13px] leading-relaxed mb-8 font-medium">
                             The premier online auction marketplace for open-box, overstock, and premium returned goods. Bid smart, win big, and get it delivered fast.
                         </p>
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 bg-white/5 border border-white/10 rounded-full">
+                            <span class="relative flex h-2.5 w-2.5">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                            </span>
+                            <span class="text-[12px] font-medium text-gray-300">All systems operational</span>
+                        </div>
                     </div>
 
                     <div class="md:col-span-12 lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
                         <div>
-                            <h4 class="text-white font-semibold text-[12px] mb-4">Marketplace</h4>
-                            <ul class="space-y-3">
-                                <li><a href="/auctions" class="text-gray-400 hover:text-white text-[12px] transition-colors">Live Auctions</a></li>
+                            <h4 class="text-white font-semibold text-[13px] mb-5">Marketplace</h4>
+                            <ul class="space-y-3.5">
+                                <li><a href="/auctions" class="text-gray-400 hover:text-white text-[13px] transition-colors">Live Auctions</a></li>
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Past Results</a></li>
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Categories</a></li>
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Locations & Pickup</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold text-[13px] mb-5">Company</h4>
+                            <ul class="space-y-3.5">
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">About Us</a></li>
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Careers</a></li>
+                                <li><a href="/register" class="text-gray-400 hover:text-white text-[13px] transition-colors">Become a Seller</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold text-[13px] mb-5">Support</h4>
+                            <ul class="space-y-3.5">
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Help Center</a></li>
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Bidding Guide</a></li>
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold text-[13px] mb-5">Legal</h4>
+                            <ul class="space-y-3.5">
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Terms of Service</a></li>
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Privacy Policy</a></li>
+                                <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Auction Rules</a></li>
                             </ul>
                         </div>
                     </div>
                 </div>
-                <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 text-gray-500 text-[12px]">
+                <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-gray-500 text-[13px]">
                         <p>&copy; 2026 Hypebid Inc. All rights reserved.</p>
+                        <span class="hidden sm:inline text-gray-700">|</span>
+                        <p>Powered by: <span class="font-bold text-gray-300">Deexus Global Solutions</span></p>
                     </div>
                 </div>
             </div>
         </footer>
+
+        <Transition name="fade">
+            <div v-if="showClaimModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-gray-900/40 backdrop-blur-sm" @click="closeClaimModal"></div>
+                <div class="relative bg-white rounded-2xl p-6 sm:p-8 w-full max-w-md shadow-2xl animate-fade-up">
+                    
+                    <template v-if="!claimSuccessData">
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="font-black text-gray-900 text-xl tracking-tight mb-2">Claim Your Item</h3>
+                        <p class="text-[13px] text-gray-500 leading-relaxed font-medium mb-6">
+                            By clicking proceed, we will auto-generate your Reference ID and notify the Admin. An automated email will also be sent to <span class="font-bold text-gray-900">{{ currentUser.email }}</span> for the next steps.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button @click="closeClaimModal" :disabled="isClaiming" class="flex-1 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 font-bold py-2.5 rounded-xl text-[13px] transition-colors outline-none disabled:opacity-50">Cancel</button>
+                            
+                            <button @click="processClaim" :disabled="isClaiming" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-[13px] transition-colors text-center shadow-sm outline-none disabled:opacity-50 flex items-center justify-center gap-2">
+                                <span v-if="isClaiming">
+                                    <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </span>
+                                <span v-else>Proceed</span>
+                            </button>
+                        </div>
+                    </template>
+
+                    <template v-else>
+                        <div class="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <h3 class="font-black text-gray-900 text-xl tracking-tight mb-2">Claim Initiated!</h3>
+                        
+                        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-4 text-center">
+                            <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1">Your Reference ID</p>
+                            <p class="font-mono font-black text-gray-900 text-lg tracking-tight">{{ claimSuccessData.reference_id }}</p>
+                        </div>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed font-medium mb-6">
+                            Admin has been notified. Please check your email (<span class="font-bold text-gray-900">{{ currentUser.email }}</span>) for further instructions on payment and claiming.
+                        </p>
+                        <button @click="closeClaimModal" class="w-full bg-gray-900 hover:bg-black text-white font-bold py-3 rounded-xl text-[13px] transition-colors outline-none">
+                            Got it, thanks!
+                        </button>
+                    </template>
+                </div>
+            </div>
+        </Transition>
 
     </div>
 </template>
@@ -386,11 +488,17 @@
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+/* Mas mabilis na ang fade at mas maliit ang tatalunin ng fadeUp (from 15px to 8px) */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-.animate-fade-in { animation: fadeIn 0.6s ease-out forwards; opacity: 0; }
-.animate-fade-up { animation: fadeUp 0.4s ease-out forwards; opacity: 0; }
+/* Binaba natin sa 0.2s at 0.25s ang duration para snappy! */
+.animate-fade-in { animation: fadeIn 0.2s ease-out forwards; opacity: 0; }
+.animate-fade-up { animation: fadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+
+/* Ang modal backdrop transition, ginawa nating 0.15s lang */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.15s ease-out; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
 </style>
 
 <script setup>
@@ -401,68 +509,71 @@ import axios from 'axios';
 const props = defineProps({
     initialAuction: Object,
     currentUser: Object,
-    hasPaid: { type: Boolean, default: false }
+    hasPaid: { type: Boolean, default: false },
+    hasBidded: { type: Boolean, default: false } 
 });
 
 const isMobileMenuOpen = ref(false);
+const showClaimModal = ref(false);
+const isClaiming = ref(false);
+const claimSuccessData = ref(null); // ✅ Stores the reference ID when successful
 
 const auction = ref(props.initialAuction);
 const isProcessing = ref(false);
 const isProcessingPayment = ref(false); 
 const isUserPaid = ref(props.hasPaid);  
 
-// --- NOTIFICATION SYSTEM ---
+const localHasBidded = ref(props.hasBidded);
+
+const userBidStatus = computed(() => {
+    if (!props.currentUser || isAuctionEnded.value) return null;
+    
+    if (Number(auction.value.highest_bidder_id) === Number(props.currentUser.id)) {
+        return 'winning';
+    }
+    
+    if (localHasBidded.value) {
+        return 'outbid';
+    }
+    
+    return null;
+});
+
 const notificationMessage = ref('');
-const notificationType = ref('success'); // 'success', 'error', 'info'
+const notificationType = ref('success');
 let notificationTimeout = null;
 
 const showNotification = (message, type = 'success', autoClose = true) => {
     notificationMessage.value = message;
     notificationType.value = type;
-    
-    if (notificationTimeout) {
-        clearTimeout(notificationTimeout);
-    }
-    
-    if (autoClose) {
-        notificationTimeout = setTimeout(() => { notificationMessage.value = ''; }, 5000);
-    }
+    if (notificationTimeout) clearTimeout(notificationTimeout);
+    if (autoClose) notificationTimeout = setTimeout(() => { notificationMessage.value = ''; }, 5000);
 };
 
-// --- CHECK IF AUCTION IS ENDED ---
 const now = ref(new Date().getTime());
 const isAuctionEnded = computed(() => {
     if (!auction.value) return false;
-    // Check if manually set to ended or if time is mathematically up
     if (auction.value.status?.toUpperCase() === 'ENDED') return true;
     if (!auction.value.end_time) return false;
     return new Date(auction.value.end_time).getTime() - now.value <= 0;
 });
 
-// --- IMAGE GALLERY SYSTEM ---
 const parsedImages = computed(() => {
     let imgs = [];
-    if (Array.isArray(auction.value.images)) {
-        imgs = auction.value.images;
-    } else if (typeof auction.value.images === 'string') {
+    if (Array.isArray(auction.value.images)) imgs = auction.value.images;
+    else if (typeof auction.value.images === 'string') {
         try { 
             const arr = JSON.parse(auction.value.images);
             imgs = Array.isArray(arr) ? arr : [auction.value.images];
-        } catch(e) { 
-            imgs = []; 
-        }
-    } else if (auction.value.image_url) {
-        imgs = [auction.value.image_url];
-    }
-    return imgs.filter(Boolean); // Filter out nulls/empty strings
+        } catch(e) { imgs = []; }
+    } else if (auction.value.image_url) imgs = [auction.value.image_url];
+    return imgs.filter(Boolean);
 });
 
 const activeImage = ref('');
 
 watch(parsedImages, (newVal) => {
-    if (newVal.length > 0 && !activeImage.value) {
-        activeImage.value = newVal[0];
-    }
+    if (newVal.length > 0 && !activeImage.value) activeImage.value = newVal[0];
 }, { immediate: true });
 
 const getImageUrl = (path) => {
@@ -471,9 +582,15 @@ const getImageUrl = (path) => {
     return `/storage/${path}`;
 };
 
-// --- TIMER SYSTEM ---
 const timerDisplay = ref('--:--:--');
 let timerInterval = null;
+
+const calculateNextBid = () => {
+    const current = Number(auction.value.current_bid) || 0;
+    const starting = Number(auction.value.starting_bid) || 0;
+    const next = Number(auction.value.next_bid);
+    return next ? next : (current + (starting * 0.1));
+};
 
 const formatMoney = (amount) => {
     return Number(amount).toLocaleString('en-PH', { minimumFractionDigits: 2 });
@@ -495,7 +612,7 @@ const updateTimer = () => {
 
     if (distance <= 0) {
         timerDisplay.value = "ENDED";
-        auction.value.status = 'ENDED'; // Make sure status syncs locally
+        auction.value.status = 'ENDED'; 
         return;
     }
 
@@ -511,10 +628,9 @@ const updateTimer = () => {
     }
 };
 
-// --- DUMMY PAYMENT SYSTEM ---
 const processDummyPayment = async () => {
     isProcessingPayment.value = true;
-    showNotification('', 'success', false); // Clear previous
+    showNotification('', 'success', false); 
 
     try {
         const response = await axios.post(`/auctions/${auction.value.id}/pay-fee`);
@@ -529,37 +645,69 @@ const processDummyPayment = async () => {
     }
 };
 
-// --- BIDDING SYSTEM ---
 const placeBid = async () => {
-    if(isAuctionEnded.value) return; // Prevention on frontend
+    if(isAuctionEnded.value) return; 
     
     isProcessing.value = true;
     showNotification('', 'success', false); 
     
-    const bidAmount = auction.value.next_bid || (parseFloat(auction.value.current_bid) + parseFloat(auction.value.starting_bid * 0.1));
+    const bidAmount = parseFloat(calculateNextBid()).toFixed(2);
 
     try {
         const response = await axios.post(`/auctions/${auction.value.id}/bid`, { amount: bidAmount });
         isProcessing.value = false;
 
         if (response.data.success) {
-            auction.value = response.data.auction;
-            showNotification("You are currently the highest bidder for this item.", 'info', false);
+            auction.value = { 
+                ...response.data.auction, 
+                highest_bidder_id: props.currentUser.id 
+            };
+            
+            localHasBidded.value = true;
+            
+            showNotification('Bid placed successfully!', 'success', true);
         }
 
     } catch (error) {
         isProcessing.value = false;
-        const errorMsg = error.response?.data?.message || 'Something went wrong.';
+        const errorMsg = error.response?.data?.message || 'Something went wrong processing your bid.';
         
-        if (errorMsg.toLowerCase().includes('already the highest bidder')) {
-            showNotification(errorMsg, 'info', false);
-        } else {
+        if (!errorMsg.toLowerCase().includes('already the highest bidder')) {
             showNotification(errorMsg, 'error', true);
         }
     }
 };
 
-// --- REAL-TIME WEBSOCKETS ---
+// ✅ ADDED: Methods for the Claim Modal
+const openClaimModal = () => {
+    claimSuccessData.value = null; // Reset success state
+    showClaimModal.value = true;
+};
+
+const closeClaimModal = () => {
+    if(isClaiming.value) return; // Prevent closing while processing
+    showClaimModal.value = false;
+};
+
+const processClaim = async () => {
+    isClaiming.value = true;
+    
+    try {
+        const response = await axios.post(`/auctions/${auction.value.id}/claim`);
+        if (response.data.success) {
+            claimSuccessData.value = {
+                reference_id: response.data.reference_id
+            };
+        }
+    } catch (error) {
+        const errorMsg = error.response?.data?.message || 'An error occurred while claiming.';
+        showNotification(errorMsg, 'error', true);
+        closeClaimModal();
+    } finally {
+        isClaiming.value = false;
+    }
+};
+
 onMounted(() => {
     updateTimer();
     timerInterval = setInterval(updateTimer, 1000);
@@ -567,21 +715,16 @@ onMounted(() => {
     if (window.Echo && auction.value) {
         window.Echo.channel(`auction.${auction.value.id}`)
             .listen('.AuctionUpdated', (event) => {
-                
-                // Auto-update price screen
                 auction.value.current_bid = event.current_bid;
-                auction.value.next_bid = event.next_bid;
-                auction.value.premium_fee = event.premium_fee;
-                auction.value.total_payable = event.total_payable;
-                auction.value.end_time = event.end_time;
+                if(event.next_bid) auction.value.next_bid = event.next_bid;
+                if(event.end_time) auction.value.end_time = event.end_time;
                 if(event.status) auction.value.status = event.status;
-
-                // RED OUTBID ALERT
-                if (event.previous_bidder_id === props.currentUser?.id && !isAuctionEnded.value) {
-                    showNotification("Someone outbid you! Bid again quickly!", "error", false);
+                
+                if(event.highest_bidder_id) {
+                    auction.value.highest_bidder_id = event.highest_bidder_id;
                 }
-            });
-    }
+            })
+    } 
 });
 
 onUnmounted(() => {

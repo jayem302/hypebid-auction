@@ -17,8 +17,7 @@ class User extends Authenticatable
         'password',
         'role',              
         'verification_status',            
-        'id_photo_path',   
-        'selfie_photo_path',
+        'verification_documents', // ✅ Replaced id_photo_path and selfie_photo_path with this
     ];
 
     protected $hidden = [
@@ -31,6 +30,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'verification_documents' => 'array', // ✅ Automatically handles JSON encoding/decoding
         ];
     }
 }

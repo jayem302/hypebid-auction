@@ -21,11 +21,11 @@ Route::get('/', function () {
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
         'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION, // 7.4 based on your server
+        'phpVersion' => PHP_VERSION, 
     ]);
 })->name('home');
 
-Route::get('/auctions', [AuctionController::class, 'index'])->name('auction.index');
+Route::get('/auctions', [AuctionController::class, 'index'])->name('auctions.index');
 
 /*
 |--------------------------------------------------------------------------
@@ -45,11 +45,12 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/verify-identity', [IdentityVerificationController::class, 'store'])->name('verification.store');
 
     // --- BIDDER ROUTES ---
-    Route::get('/auctions/{id}', [AuctionController::class, 'show'])->name('auction.show');
-    Route::post('/auctions/{id}/bid', [BidController::class, 'placeBid'])->name('auction.bid');
-    
-    // ✅ DINAGDAG: Route para sa Dummy Payment (Solves the 404 Error)
+    Route::get('/auctions/{id}', [AuctionController::class, 'show'])->name('auctions.show');
+    Route::post('/auctions/{id}/bid', [BidController::class, 'placeBid'])->name('auctions.bid');
     Route::post('/auctions/{id}/pay-fee', [AuctionController::class, 'payEntranceFee'])->name('auctions.pay-fee');
+    
+    // ✅ ADDED: Route para sa pag-claim ng item!
+    Route::post('/auctions/{id}/claim', [AuctionController::class, 'claimItem'])->name('auctions.claim');
 
     // --- SELLER ROUTES ---
     Route::get('/dashboard', function () {
@@ -63,8 +64,6 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
 
     Route::post('/auctions', [AuctionController::class, 'store'])->name('auctions.store');
-    
-    // ✅ DINAGDAG: Update Route para gumana ang "Update & Request Review"
     Route::put('/auctions/{id}', [AuctionController::class, 'update'])->name('auctions.update'); 
 
     // --- ADMIN ROUTES ---

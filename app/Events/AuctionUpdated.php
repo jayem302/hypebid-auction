@@ -5,11 +5,10 @@ namespace App\Events;
 use App\Models\Auction;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
-use Illuminate\Broadcasting\PresenceChannel;
-use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\DB;
 
 class AuctionUpdated implements ShouldBroadcastNow
 {
@@ -28,7 +27,6 @@ class AuctionUpdated implements ShouldBroadcastNow
 
     public function broadcastOn(): array
     {
-        // Broadcasts to a public channel specific to this auction
         return [
             new Channel('auction.' . $this->auction->id),
         ];
@@ -36,7 +34,12 @@ class AuctionUpdated implements ShouldBroadcastNow
 
     public function broadcastWith(): array
     {
-        // The exact data that Vue.js will receive in real-time
+        // Kukunin natin agad kung sino ang highest bidder para ipasa sa Vue
+        $highestBid = DB::table('bids')
+            ->where('auction_id', $this->auction->id)
+            ->orderBy('amount', 'desc')
+            ->first();
+
         return [
             'auction_id' => $this->auction->id,
             'current_bid' => $this->auction->current_bid,
@@ -46,6 +49,8 @@ class AuctionUpdated implements ShouldBroadcastNow
             'end_time' => $this->auction->end_time,
             'message' => $this->message,
             'previous_bidder_id' => $this->previousBidderId,
+            // ETO YUNG CRITICAL NA KULANG PARA MAG-UPDATE YUNG BANNER:
+            'highest_bidder_id' => $highestBid ? $highestBid->user_id : null,
         ];
     }
 

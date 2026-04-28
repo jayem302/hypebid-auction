@@ -15,40 +15,44 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Create Bidder
+        // 1. Create Bidder (Unverified ID, Unverified Email)
         User::create([
             'name' => 'BIDDER',
             'email' => 'test@bidder.ph',
             'password' => Hash::make('password'),
             'role' => 'bidder',
-            'verification_status' => 'verified', 
+            'verification_status' => 'unverified',
+            'email_verified_at' => null, 
         ]);
 
-        // 2. Create Bidder 2
+        // 2. Create Bidder 2 (Unverified ID, Unverified Email)
         User::create([
             'name' => 'BIDDER 2',
             'email' => 'test@bidder2.ph',
             'password' => Hash::make('password'),
             'role' => 'bidder',
-            'verification_status' => 'verified', 
+            'verification_status' => 'unverified',
+            'email_verified_at' => null,
         ]);
 
-        // 3. Create Seller (Saved to a variable so we can use its ID for the auctions below)
+        // 3. Create Seller (Unverified ID, Unverified Email)
         $seller = User::create([
             'name' => 'SELLER',
             'email' => 'test@seller.ph',
             'password' => Hash::make('password'),
             'role' => 'seller',
-            'verification_status' => 'verified', 
+            'verification_status' => 'unverified',
+            'email_verified_at' => null,
         ]);
 
-        // 4. Create Admin
+        // 4. Create Admin (Verified ID, Verified Email)
         User::create([
             'name' => 'ADMIN',
             'email' => 'test@admin.ph',
             'password' => Hash::make('password'),
             'role' => 'admin',
             'verification_status' => 'verified', 
+            'email_verified_at' => Carbon::now(), 
         ]);
 
         // 5. Create ACTIVE Auctions
@@ -107,7 +111,7 @@ class DatabaseSeeder extends Seeder
             'current_bid' => 25500.00,
             'images' => json_encode(['https://placehold.co/800x600/f8fafc/333333?text=PlayStation+5']),
             'end_time' => Carbon::now()->subDays(1), // Set in the past so it is automatically ended
-            'status' => 'ENDED',
+            'status' => 'ended',
         ]);
     }
 }

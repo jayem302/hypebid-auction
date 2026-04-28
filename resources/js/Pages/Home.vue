@@ -109,43 +109,43 @@
         <main class="flex-grow">
             
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
-                <div class="bg-[#09090b] rounded-[2rem] overflow-hidden relative flex flex-col justify-center min-h-[480px] sm:min-h-[560px] group shadow-[0_30px_60px_rgba(0,0,0,0.2)]">
+                <div class="bg-[#09090b] rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden relative flex flex-col justify-center min-h-[440px] sm:min-h-[560px] group shadow-[0_30px_60px_rgba(0,0,0,0.2)]">
                     <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-[#09090b] to-transparent z-10"></div>
                     <div class="absolute inset-0 opacity-[0.05] transition-transform duration-1000 group-hover:scale-105" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 32px 32px;"></div>
-                    <div class="absolute top-[-30%] right-[-10%] w-[70%] h-[120%] rounded-full bg-blue-600/20 blur-[140px] z-0 pointer-events-none transition-all duration-1000 group-hover:bg-blue-500/30"></div>
+                    <div class="absolute top-[-30%] right-[-10%] w-[100%] sm:w-[70%] h-[120%] rounded-full bg-blue-600/20 blur-[100px] sm:blur-[140px] z-0 pointer-events-none transition-all duration-1000 group-hover:bg-blue-500/30"></div>
                     
-                    <div class="relative z-20 p-8 sm:p-14 md:p-20 max-w-3xl">
-                        <div class="inline-flex items-center gap-2.5 px-4 py-2 bg-white/10 backdrop-blur-lg border border-white/10 text-white font-bold text-[10px] tracking-widest uppercase rounded-full mb-8 shadow-2xl animate-fade-in delay-100">
+                    <div class="relative z-20 p-6 sm:p-14 md:p-20 max-w-3xl">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 bg-white/10 backdrop-blur-lg border border-white/10 text-white font-bold text-[9px] sm:text-[10px] tracking-widest uppercase rounded-full mb-6 sm:mb-8 shadow-2xl animate-fade-in delay-100">
                             <span class="relative flex h-2 w-2">
                               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                               <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                             </span>
                             Live Auctions Open
                         </div>
-                        <h1 class="text-5xl sm:text-6xl md:text-7xl font-black text-white leading-[1.05] tracking-tight mb-6">
+                        <h1 class="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[1.1] tracking-tight mb-5 sm:mb-6">
                             <span class="block animate-fade-up delay-200">Name your price.</span>
                             <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-white animate-fade-up delay-300">Win the deal.</span>
                         </h1>
-                        <p class="text-base sm:text-lg text-gray-400/90 mb-10 font-medium max-w-xl leading-relaxed animate-fade-up delay-400">
+                        <p class="text-[15px] sm:text-lg text-gray-400/90 mb-8 sm:mb-10 font-medium max-w-xl leading-relaxed animate-fade-up delay-400">
                             Score massive discounts on premium electronics, home goods, and overstock items. Everything starts at just ₱10. Join the thrill of the auction today.
                         </p>
                         
                         <div class="flex flex-col sm:flex-row gap-4 animate-fade-up delay-500">
-                            <a href="/auctions" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-[15px] py-4 px-8 rounded-full shadow-[0_4px_20px_0_rgba(37,99,235,0.4)] hover:shadow-[0_6px_25px_rgba(37,99,235,0.6)] transition-all duration-200 inline-flex items-center justify-center gap-2 group/btn">
+                            <a href="/auctions" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-[15px] py-3.5 sm:py-4 px-8 rounded-full shadow-[0_4px_20px_0_rgba(37,99,235,0.4)] hover:shadow-[0_6px_25px_rgba(37,99,235,0.6)] transition-all duration-200 inline-flex items-center justify-center gap-2 group/btn">
                                 Browse Auctions
                                 <svg class="w-4 h-4 text-blue-200 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                             </a>
-                            <a v-if="!currentUser" href="/register" class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur text-white font-semibold text-[15px] py-4 px-8 rounded-full transition-all duration-200 inline-flex items-center justify-center">
+                            <a v-if="!currentUser" href="/register" class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur text-white font-semibold text-[15px] py-3.5 sm:py-4 px-8 rounded-full transition-all duration-200 inline-flex items-center justify-center">
                                 Create Free Account
                             </a>
-                            <a v-else-if="currentUser.role === 'admin' || currentUser.role === 'seller'" :href="currentUser.role === 'admin' ? '/admin/dashboard' : '/dashboard'" class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur text-white font-semibold text-[15px] py-4 px-8 rounded-full transition-all duration-200 inline-flex items-center justify-center">
+                            <a v-else-if="currentUser.role === 'admin' || currentUser.role === 'seller'" :href="currentUser.role === 'admin' ? '/admin/dashboard' : '/dashboard'" class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur text-white font-semibold text-[15px] py-3.5 sm:py-4 px-8 rounded-full transition-all duration-200 inline-flex items-center justify-center">
                                 Go to Dashboard
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-6 bg-white border border-gray-200 rounded-2xl py-5 px-6 shadow-sm flex flex-wrap justify-center sm:justify-between items-center gap-6 animate-fade-up delay-600">
+                <div class="mt-6 bg-white border border-gray-200 rounded-2xl py-4 sm:py-5 px-6 shadow-sm flex flex-col sm:flex-row justify-center sm:justify-between items-start sm:items-center gap-4 sm:gap-6 animate-fade-up delay-600">
                     <div class="flex items-center gap-3 text-gray-700 font-semibold text-[13px]">
                         <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
                         Guaranteed Inspected
@@ -163,12 +163,12 @@
                 </div>
             </div>
 
-            <div class="bg-white border-t border-gray-100/80 pb-24 pt-16 shadow-[0_-1px_3px_rgba(0,0,0,0.02)]">
+            <div class="bg-white border-t border-gray-100/80 pb-20 pt-12 sm:pt-16 shadow-[0_-1px_3px_rgba(0,0,0,0.02)]">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up delay-200">
-                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end mb-10 gap-4">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end mb-8 sm:mb-10 gap-4">
                         <div class="max-w-xl">
-                            <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-gray-950 mb-3">Shop by Category</h2>
-                            <p class="text-[15px] text-gray-500 font-medium leading-relaxed">Find massive discounts on thousands of items. From latest tech gadgets to living room sofas.</p>
+                            <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-gray-950 mb-2 sm:mb-3">Shop by Category</h2>
+                            <p class="text-[14px] sm:text-[15px] text-gray-500 font-medium leading-relaxed">Find massive discounts on thousands of items. From latest tech gadgets to living room sofas.</p>
                         </div>
                         <a href="/auctions" class="hidden sm:inline-flex items-center gap-1.5 text-[14px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-5 py-2.5 rounded-full transition-colors group">
                             View All Items
@@ -176,38 +176,38 @@
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 staggered-animation-container">
-                        <a v-for="(cat, index) in categories" :key="cat.name" :href="cat.link" class="relative group overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] aspect-[4/3] sm:aspect-[3/2] animate-staggered-fade-up block shadow-sm border border-gray-100 bg-gray-100" :style="`animation-delay: ${100 + index * 50}ms`">
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 staggered-animation-container">
+                        <a v-for="(cat, index) in categories" :key="cat.name" :href="cat.link" class="relative group overflow-hidden rounded-[1.25rem] sm:rounded-[2rem] aspect-[4/5] sm:aspect-[4/3] animate-staggered-fade-up block shadow-sm border border-gray-200/50 bg-gray-100" :style="`animation-delay: ${100 + index * 50}ms`">
                             <img :src="cat.image" :alt="cat.name" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out" />
                             
-                            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-950/90 via-gray-900/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
                             
-                            <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end">
-                                <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight mb-1 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">{{ cat.name }}</h3>
-                                <span class="text-[12px] font-bold text-blue-400 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 uppercase tracking-widest flex items-center gap-1">
-                                    Explore Items <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                            <div class="absolute inset-0 p-4 sm:p-8 flex flex-col justify-end">
+                                <h3 class="text-[16px] sm:text-2xl font-black text-white tracking-tight mb-0.5 sm:mb-1 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-300">{{ cat.name }}</h3>
+                                <span class="text-[10px] sm:text-[12px] font-bold text-blue-400 opacity-0 group-hover:opacity-100 transform translate-y-3 group-hover:translate-y-0 transition-all duration-300 uppercase tracking-widest flex items-center gap-1">
+                                    Explore <span class="hidden sm:inline">Items</span> <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
                                 </span>
                             </div>
                         </a>
                     </div>
 
-                    <a href="/auctions" class="sm:hidden flex items-center justify-center mt-8 text-[14px] font-bold text-white bg-gray-900 py-3.5 rounded-xl shadow-sm transition-colors">
+                    <a href="/auctions" class="sm:hidden flex items-center justify-center mt-6 text-[14px] font-bold text-gray-700 border border-gray-200 bg-white py-3.5 rounded-xl shadow-sm hover:bg-gray-50 transition-colors">
                         View All Categories
                     </a>
                 </div>
             </div>
 
-            <div class="relative bg-[#fafafa] border-t border-gray-100/50 py-32 overflow-hidden">
+            <div class="relative bg-[#fafafa] border-t border-gray-100/50 py-16 lg:py-20 overflow-hidden">
                 <div class="absolute inset-0 opacity-[0.4]" style="background-image: radial-gradient(#d4d4d8 1px, transparent 1px); background-size: 40px 40px;"></div>
                 
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-                    <div class="text-center max-w-2xl mx-auto mb-20 animate-fade-up delay-200">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-gray-200 text-gray-600 font-bold text-[10px] tracking-widest uppercase rounded-full mb-5 shadow-sm">Simple Process</div>
-                        <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-gray-950 mb-5">How Hypebid Works</h2>
-                        <p class="text-[16px] text-gray-500 font-medium leading-relaxed max-w-xl mx-auto">Your path to scoring massive discounts on premium goods is simple, secure, and transparent.</p>
+                    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 animate-fade-up delay-200">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-gray-200 text-gray-600 font-bold text-[10px] tracking-widest uppercase rounded-full mb-4 sm:mb-5 shadow-sm">Simple Process</div>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-gray-950 mb-4 sm:mb-5">How Hypebid Works</h2>
+                        <p class="text-[15px] sm:text-[16px] text-gray-500 font-medium leading-relaxed max-w-xl mx-auto">Your path to scoring massive discounts on premium goods is simple, secure, and transparent.</p>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 relative">
                         <div class="hidden lg:block absolute top-[5rem] left-[15%] w-[70%] z-0 pointer-events-none">
                             <svg class="w-full h-8 overflow-visible" viewBox="0 0 100 10" preserveAspectRatio="none">
                                 <path d="M0,5 Q50,15 100,5" fill="none" stroke="url(#lineGradient)" stroke-width="0.5" stroke-dasharray="2,2" class="opacity-50"></path>
@@ -221,63 +221,63 @@
                             </svg>
                         </div>
 
-                        <div class="relative z-10 bg-white rounded-[2rem] p-10 overflow-hidden group shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.15)] hover:-translate-y-2 transition-all duration-500 border border-gray-100 animate-staggered-fade-up delay-300">
+                        <div class="relative z-10 bg-white rounded-[1.5rem] sm:rounded-[2rem] p-8 sm:p-10 overflow-hidden group shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.15)] hover:-translate-y-2 transition-all duration-500 border border-gray-100 animate-staggered-fade-up delay-300">
                             <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-gray-200 to-gray-300 group-hover:from-blue-400 group-hover:to-blue-600 transition-colors duration-500"></div>
-                            <span class="absolute -bottom-8 -right-4 text-[130px] font-black text-gray-50 group-hover:text-blue-50 transition-colors duration-500 pointer-events-none select-none tracking-tighter">01</span>
+                            <span class="absolute -bottom-8 -right-4 text-[100px] sm:text-[130px] font-black text-gray-50 group-hover:text-blue-50 transition-colors duration-500 pointer-events-none select-none tracking-tighter">01</span>
                             <div class="relative z-10">
-                                <div class="w-16 h-16 bg-gray-50 border border-gray-100 group-hover:bg-blue-50 group-hover:border-blue-100 rounded-2xl flex items-center justify-center mb-8 text-gray-400 group-hover:text-blue-600 transition-all duration-500 group-hover:scale-110 shadow-sm">
-                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 21h7a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v11m0 5l4.879-4.879m0 0a3 3 0 104.243-4.242 3 3 0 00-4.243 4.242z"></path></svg>
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gray-50 border border-gray-100 group-hover:bg-blue-50 group-hover:border-blue-100 rounded-2xl flex items-center justify-center mb-6 sm:mb-8 text-gray-400 group-hover:text-blue-600 transition-all duration-500 group-hover:scale-110 shadow-sm">
+                                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 21h7a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v11m0 5l4.879-4.879m0 0a3 3 0 104.243-4.242 3 3 0 00-4.243 4.242z"></path></svg>
                                 </div>
-                                <h3 class="text-[22px] font-black text-gray-950 mb-3 tracking-tight">Browse & Discover</h3>
-                                <p class="text-[15px] text-gray-500 font-medium leading-relaxed">Search through thousands of inspected, high-quality open-box and returned items.</p>
+                                <h3 class="text-[20px] sm:text-[22px] font-black text-gray-950 mb-2 sm:mb-3 tracking-tight">Browse & Discover</h3>
+                                <p class="text-[14px] sm:text-[15px] text-gray-500 font-medium leading-relaxed">Search through thousands of inspected, high-quality open-box and returned items.</p>
                             </div>
                         </div>
 
-                        <div class="relative z-10 bg-white rounded-[2rem] p-10 overflow-hidden group shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.15)] hover:-translate-y-2 transition-all duration-500 border border-gray-100 animate-staggered-fade-up delay-400">
+                        <div class="relative z-10 bg-white rounded-[1.5rem] sm:rounded-[2rem] p-8 sm:p-10 overflow-hidden group shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.15)] hover:-translate-y-2 transition-all duration-500 border border-gray-100 animate-staggered-fade-up delay-400">
                             <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-gray-200 to-gray-300 group-hover:from-indigo-400 group-hover:to-indigo-600 transition-colors duration-500"></div>
-                            <span class="absolute -bottom-8 -right-4 text-[130px] font-black text-gray-50 group-hover:text-indigo-50 transition-colors duration-500 pointer-events-none select-none tracking-tighter">02</span>
+                            <span class="absolute -bottom-8 -right-4 text-[100px] sm:text-[130px] font-black text-gray-50 group-hover:text-indigo-50 transition-colors duration-500 pointer-events-none select-none tracking-tighter">02</span>
                             <div class="relative z-10">
-                                <div class="w-16 h-16 bg-gray-50 border border-gray-100 group-hover:bg-indigo-50 group-hover:border-indigo-100 rounded-2xl flex items-center justify-center mb-8 text-gray-400 group-hover:text-indigo-600 transition-all duration-500 group-hover:scale-110 shadow-sm">
-                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gray-50 border border-gray-100 group-hover:bg-indigo-50 group-hover:border-indigo-100 rounded-2xl flex items-center justify-center mb-6 sm:mb-8 text-gray-400 group-hover:text-indigo-600 transition-all duration-500 group-hover:scale-110 shadow-sm">
+                                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                                 </div>
-                                <h3 class="text-[22px] font-black text-gray-950 mb-3 tracking-tight">Place Your Bid</h3>
-                                <p class="text-[15px] text-gray-500 font-medium leading-relaxed">Join the live auction action. Place your maximum bid or bid in real-time to secure your win.</p>
+                                <h3 class="text-[20px] sm:text-[22px] font-black text-gray-950 mb-2 sm:mb-3 tracking-tight">Place Your Bid</h3>
+                                <p class="text-[14px] sm:text-[15px] text-gray-500 font-medium leading-relaxed">Join the live auction action. Place your maximum bid or bid in real-time to secure your win.</p>
                             </div>
                         </div>
 
-                        <div class="relative z-10 bg-white rounded-[2rem] p-10 overflow-hidden group shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.15)] hover:-translate-y-2 transition-all duration-500 border border-gray-100 animate-staggered-fade-up delay-500">
+                        <div class="relative z-10 bg-white rounded-[1.5rem] sm:rounded-[2rem] p-8 sm:p-10 overflow-hidden group shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.15)] hover:-translate-y-2 transition-all duration-500 border border-gray-100 animate-staggered-fade-up delay-500">
                             <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-gray-200 to-gray-300 group-hover:from-blue-400 group-hover:to-blue-600 transition-colors duration-500"></div>
-                            <span class="absolute -bottom-8 -right-4 text-[130px] font-black text-gray-50 group-hover:text-blue-50 transition-colors duration-500 pointer-events-none select-none tracking-tighter">03</span>
+                            <span class="absolute -bottom-8 -right-4 text-[100px] sm:text-[130px] font-black text-gray-50 group-hover:text-blue-50 transition-colors duration-500 pointer-events-none select-none tracking-tighter">03</span>
                             <div class="relative z-10">
-                                <div class="w-16 h-16 bg-gray-50 border border-gray-100 group-hover:bg-blue-50 group-hover:border-blue-100 rounded-2xl flex items-center justify-center mb-8 text-gray-400 group-hover:text-blue-600 transition-all duration-500 group-hover:scale-110 shadow-sm">
-                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10m-3 10a1 1 0 11-2 0 1 1 0 012 0zM10 17a1 1 0 11-2 0 1 1 0 012 0z"></path></svg>
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gray-50 border border-gray-100 group-hover:bg-blue-50 group-hover:border-blue-100 rounded-2xl flex items-center justify-center mb-6 sm:mb-8 text-gray-400 group-hover:text-blue-600 transition-all duration-500 group-hover:scale-110 shadow-sm">
+                                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10m-3 10a1 1 0 11-2 0 1 1 0 012 0zM10 17a1 1 0 11-2 0 1 1 0 012 0z"></path></svg>
                                 </div>
-                                <h3 class="text-[22px] font-black text-gray-950 mb-3 tracking-tight">Pick Up or Deliver</h3>
-                                <p class="text-[15px] text-gray-500 font-medium leading-relaxed">Pay securely online. Collect it at our warehouse location or have it delivered directly.</p>
+                                <h3 class="text-[20px] sm:text-[22px] font-black text-gray-950 mb-2 sm:mb-3 tracking-tight">Pick Up or Deliver</h3>
+                                <p class="text-[14px] sm:text-[15px] text-gray-500 font-medium leading-relaxed">Pay securely online. Collect it at our warehouse location or have it delivered directly.</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-32 animate-fade-in delay-600 relative z-20 -mt-10">
-                <div class="bg-[#050505] rounded-[2.5rem] p-12 sm:p-20 text-center text-white relative overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] group/cta border border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 lg:mb-32 animate-fade-in delay-600 relative z-20 -mt-8 lg:-mt-10">
+                <div class="bg-[#050505] rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-12 lg:p-20 text-center text-white relative overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] group/cta border border-gray-800">
                     <div class="absolute top-[-50%] right-[-10%] w-[80%] h-[150%] bg-blue-600/20 blur-[120px] rounded-full pointer-events-none transition-all duration-1000 group-hover/cta:bg-blue-500/30"></div>
                     <div class="absolute bottom-[-50%] left-[-10%] w-[60%] h-[120%] bg-indigo-600/15 blur-[100px] rounded-full pointer-events-none transition-all duration-1000 group-hover/cta:bg-indigo-500/25"></div>
                     <div class="absolute inset-0 opacity-[0.15] mix-blend-overlay" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 32px 32px;"></div>
 
                     <div class="relative z-10 max-w-3xl mx-auto">
-                        <h2 class="text-4xl sm:text-5xl md:text-6xl font-black mb-6 tracking-tight leading-tight">Never Miss a Great Deal</h2>
-                        <p class="text-[16px] sm:text-[18px] font-medium text-gray-400 mb-10 leading-relaxed max-w-2xl mx-auto">Join thousands of smart shoppers. Create an account today and get notified about our latest warehouse events, overstock deals, and trending auctions.</p>
+                        <h2 class="text-3xl sm:text-4xl md:text-6xl font-black mb-4 sm:mb-6 tracking-tight leading-tight">Never Miss a Great Deal</h2>
+                        <p class="text-[14px] sm:text-[16px] lg:text-[18px] font-medium text-gray-400 mb-8 sm:mb-10 leading-relaxed max-w-2xl mx-auto">Join thousands of smart shoppers. Create an account today and get notified about our latest warehouse events, overstock deals, and trending auctions.</p>
                         
-                        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                            <a v-if="!currentUser" href="/register" class="bg-white text-black font-bold text-[14px] px-8 py-4 rounded-full shadow-[inset_0_-2px_4px_rgba(0,0,0,0.1)] hover:bg-gray-100 transition-colors w-full sm:w-auto text-center">
+                        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
+                            <a v-if="!currentUser" href="/register" class="bg-white text-black font-bold text-[14px] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full shadow-[inset_0_-2px_4px_rgba(0,0,0,0.1)] hover:bg-gray-100 transition-colors w-full sm:w-auto text-center">
                                 Create Free Account
                             </a>
-                            <a v-else-if="currentUser.role === 'admin' || currentUser.role === 'seller'" :href="currentUser.role === 'admin' ? '/admin/dashboard' : '/dashboard'" class="bg-white text-black font-bold text-[14px] px-8 py-4 rounded-full shadow-[inset_0_-2px_4px_rgba(0,0,0,0.1)] hover:bg-gray-100 transition-colors w-full sm:w-auto text-center">
+                            <a v-else-if="currentUser.role === 'admin' || currentUser.role === 'seller'" :href="currentUser.role === 'admin' ? '/admin/dashboard' : '/dashboard'" class="bg-white text-black font-bold text-[14px] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full shadow-[inset_0_-2px_4px_rgba(0,0,0,0.1)] hover:bg-gray-100 transition-colors w-full sm:w-auto text-center">
                                 Go to Dashboard
                             </a>
-                            <a href="/auctions" class="bg-white/5 border border-white/10 backdrop-blur-md text-white font-bold text-[14px] px-8 py-4 rounded-full hover:bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition-colors w-full sm:w-auto text-center">
+                            <a href="/auctions" class="bg-white/5 border border-white/10 backdrop-blur-md text-white font-bold text-[14px] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition-colors w-full sm:w-auto text-center">
                                 Browse Live Auctions
                             </a>
                         </div>
@@ -286,18 +286,18 @@
             </div>
         </main>
 
-        <footer class="bg-[#050505] text-white pt-20 pb-8 relative overflow-hidden">
+        <footer class="bg-[#050505] text-white pt-16 lg:pt-20 pb-8 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gray-800 to-transparent"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-20">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 lg:gap-8 mb-16 lg:mb-20">
                     <div class="md:col-span-12 lg:col-span-4 pr-0 lg:pr-12">
-                        <Link href="/" class="flex items-center gap-2.5 mb-6 outline-none group inline-flex">
+                        <Link href="/" class="flex items-center gap-2.5 mb-5 sm:mb-6 outline-none group inline-flex">
                             <div class="bg-white rounded-lg text-black h-8 px-2.5 flex items-center justify-center font-black shadow-sm group-hover:bg-gray-200 transition-colors">
                                 <span class="italic text-lg">H</span>
                             </div>
                             <span class="text-xl font-black tracking-tight text-white">HYPE<span class="text-blue-500">BID</span></span>
                         </Link>
-                        <p class="text-gray-400 text-[13px] leading-relaxed mb-8 font-medium">
+                        <p class="text-gray-400 text-[13px] leading-relaxed mb-6 sm:mb-8 font-medium">
                             The premier online auction marketplace for open-box, overstock, and premium returned goods. Bid smart, win big, and get it delivered fast.
                         </p>
                         <div class="inline-flex items-center gap-2.5 px-3.5 py-2 bg-white/5 border border-white/10 rounded-full">
@@ -311,8 +311,8 @@
 
                     <div class="md:col-span-12 lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
                         <div>
-                            <h4 class="text-white font-semibold text-[13px] mb-5">Marketplace</h4>
-                            <ul class="space-y-3.5">
+                            <h4 class="text-white font-semibold text-[13px] mb-4 sm:mb-5">Marketplace</h4>
+                            <ul class="space-y-3 sm:space-y-3.5">
                                 <li><a href="/auctions" class="text-gray-400 hover:text-white text-[13px] transition-colors">Live Auctions</a></li>
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Past Results</a></li>
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Categories</a></li>
@@ -320,24 +320,24 @@
                             </ul>
                         </div>
                         <div>
-                            <h4 class="text-white font-semibold text-[13px] mb-5">Company</h4>
-                            <ul class="space-y-3.5">
+                            <h4 class="text-white font-semibold text-[13px] mb-4 sm:mb-5">Company</h4>
+                            <ul class="space-y-3 sm:space-y-3.5">
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">About Us</a></li>
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Careers</a></li>
                                 <li><a href="/register" class="text-gray-400 hover:text-white text-[13px] transition-colors">Become a Seller</a></li>
                             </ul>
                         </div>
                         <div>
-                            <h4 class="text-white font-semibold text-[13px] mb-5">Support</h4>
-                            <ul class="space-y-3.5">
+                            <h4 class="text-white font-semibold text-[13px] mb-4 sm:mb-5">Support</h4>
+                            <ul class="space-y-3 sm:space-y-3.5">
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Help Center</a></li>
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Bidding Guide</a></li>
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Contact Us</a></li>
                             </ul>
                         </div>
                         <div>
-                            <h4 class="text-white font-semibold text-[13px] mb-5">Legal</h4>
-                            <ul class="space-y-3.5">
+                            <h4 class="text-white font-semibold text-[13px] mb-4 sm:mb-5">Legal</h4>
+                            <ul class="space-y-3 sm:space-y-3.5">
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Terms of Service</a></li>
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Privacy Policy</a></li>
                                 <li><a href="#" class="text-gray-400 hover:text-white text-[13px] transition-colors">Auction Rules</a></li>
@@ -345,8 +345,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-gray-500 text-[13px]">
+                <div class="border-t border-white/10 pt-6 sm:pt-8 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 text-center md:text-left">
+                    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-gray-500 text-[12px] sm:text-[13px]">
                         <p>&copy; 2026 Hypebid Inc. All rights reserved.</p>
                         <span class="hidden sm:inline text-gray-700">|</span>
                         <p>Powered by: <span class="font-bold text-gray-300">Deexus Global Solutions</span></p>

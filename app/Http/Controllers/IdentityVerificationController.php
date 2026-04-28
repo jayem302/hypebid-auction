@@ -13,6 +13,7 @@ class IdentityVerificationController extends Controller
     {
         $user = Auth::user();
         
+        // ✅ This correctly points to resources/js/Pages/Verification/Upload.vue
         return Inertia::render('Verification/Upload', [
             'user' => $user
         ]);
@@ -31,10 +32,15 @@ class IdentityVerificationController extends Controller
         $idPath = $request->file('id_photo')->store('verifications/ids', 'public');
         $selfiePath = $request->file('selfie_photo')->store('verifications/selfies', 'public');
 
-        // Update user database
+        // Create the array of documents
+        $documents = [
+            'id_photo' => $idPath,
+            'selfie_photo' => $selfiePath
+        ];
+
+        // Update user database replacing the separated paths with the JSON array
         $user->update([
-            'id_photo_path' => $idPath,
-            'selfie_photo_path' => $selfiePath,
+            'verification_documents' => $documents, // Note: Eloquent will automatically encode this because we set it as 'array' in the User model casts
             'verification_status' => 'pending',
         ]);
 

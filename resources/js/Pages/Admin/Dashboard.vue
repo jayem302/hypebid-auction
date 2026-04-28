@@ -43,6 +43,21 @@
                                 {{ stats.pending_items + stats.pending_verifications }}
                             </span>
                         </button>
+
+                        <button @click="currentTab = 'claims'" 
+                                :class="currentTab === 'claims' 
+                                    ? 'bg-blue-500/10 text-blue-400 font-bold border border-blue-500/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]' 
+                                    : 'text-gray-400 hover:text-gray-100 hover:bg-white/5 border border-transparent font-medium'" 
+                                class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] transition-all outline-none text-left">
+                            <div class="flex items-center gap-3.5">
+                                <svg class="w-4 h-4" :class="currentTab === 'claims' ? 'text-blue-400' : 'text-gray-500'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                                Claims Manager
+                            </div>
+                            <span v-if="pendingClaimsCount > 0" class="bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-md leading-none shadow-[0_0_10px_rgba(249,115,22,0.4)]">
+                                {{ pendingClaimsCount }}
+                            </span>
+                        </button>
+
                         <button @click="currentTab = 'users'" 
                                 :class="currentTab === 'users' 
                                     ? 'bg-blue-500/10 text-blue-400 font-bold border border-blue-500/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]' 
@@ -173,6 +188,19 @@
                                     <svg class="w-4 h-4 text-gray-300 group-hover:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
                                 
+                                <button @click="currentTab = 'claims'" class="w-full flex items-center justify-between p-4 rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all group outline-none">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                                        </div>
+                                        <div class="text-left">
+                                            <p class="text-[13px] font-bold text-gray-900">Manage Claims</p>
+                                            <p class="text-[11px] text-gray-500">{{ pendingClaimsCount }} action needed</p>
+                                        </div>
+                                    </div>
+                                    <svg class="w-4 h-4 text-gray-300 group-hover:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+
                                 <button @click="currentTab = 'users'" class="w-full flex items-center justify-between p-4 rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all group outline-none">
                                     <div class="flex items-center gap-3">
                                         <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -303,17 +331,29 @@
                         </div>
 
                         <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5 sm:gap-6">
-                            <div v-for="user in filteredPendingUsers" :key="user.id" class="bg-white border border-gray-200 rounded-[1.25rem] p-6 shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 flex flex-col items-center text-center">
-                                <div class="w-20 h-20 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-black text-3xl border border-blue-100 mb-4 shadow-inner">
-                                    {{ user.name.charAt(0) }}
+                            <div v-for="user in filteredPendingUsers" :key="user.id" class="group bg-white border border-gray-200/80 rounded-[1.25rem] overflow-hidden shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 flex flex-col relative">
+                                <div class="h-16 bg-gradient-to-r from-orange-100 to-orange-50 relative overflow-hidden">
+                                    <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiMwMDAiIGZpbGwtb3BhY2l0eT0iMSIvPjwvc3ZnPg==')] [background-size:12px_12px]"></div>
                                 </div>
-                                <h3 class="font-black text-gray-900 text-[16px] mb-0.5">{{ user.name }}</h3>
-                                <p class="text-[13px] text-gray-500 mb-2">{{ user.email }}</p>
-                                <span class="bg-gray-100 text-gray-600 text-[10px] font-bold px-3 py-1 rounded-md capitalize mb-5 border border-gray-200">{{ user.role }}</span>
-                                
-                                <button @click="openUserReviewModal(user)" class="w-full text-[13px] font-bold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 py-3 rounded-xl shadow-sm transition-colors outline-none mt-auto flex justify-center items-center gap-2">
-                                    Review Documents
-                                </button>
+                                <div class="px-5 pb-5 pt-0 flex-grow flex flex-col relative">
+                                    <div class="-mt-8 mb-3 flex justify-center">
+                                        <div class="w-16 h-16 rounded-2xl bg-orange-500 text-white flex items-center justify-center font-black text-2xl border-4 border-white shadow-sm">
+                                            {{ user.name.charAt(0) }}
+                                        </div>
+                                    </div>
+                                    <div class="text-center mb-4 flex-grow">
+                                        <h3 class="font-black text-gray-900 text-[16px] truncate">{{ user.name }}</h3>
+                                        <p class="text-[12px] text-gray-500 mt-0.5 truncate">{{ user.email }}</p>
+                                        <div class="mt-2.5 flex justify-center gap-1.5">
+                                            <span class="bg-gray-100 text-gray-600 text-[9px] font-bold px-2 py-0.5 rounded-md capitalize border border-gray-200">{{ user.role }}</span>
+                                            <span class="bg-orange-50 text-orange-600 text-[9px] font-bold px-2 py-0.5 rounded-md uppercase border border-orange-100">Pending Review</span>
+                                        </div>
+                                    </div>
+                                    <button @click="openUserReviewModal(user)" class="w-full text-[12px] font-bold text-gray-900 bg-gray-50 border border-gray-200 hover:bg-gray-100 py-2.5 rounded-xl transition-colors outline-none mt-auto flex justify-center items-center gap-2 group-hover:border-gray-300">
+                                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                        Review Documents
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -353,7 +393,7 @@
 
                             <div class="absolute top-3 right-3 flex items-center gap-1.5 bg-white/90 backdrop-blur px-2.5 py-1 rounded-md shadow-sm border border-gray-100">
                                 <span class="w-1.5 h-1.5 rounded-full" 
-                                      :class="user.verification_status === 'approved' ? 'bg-green-500' : 
+                                      :class="user.verification_status === 'verified' ? 'bg-green-500' : 
                                               (user.verification_status === 'pending' ? 'bg-orange-500' : 
                                               (user.verification_status === 'unverified' ? 'bg-red-500' : 'bg-gray-300'))"></span>
                                 <span class="capitalize text-[9px] font-black uppercase tracking-widest text-gray-700">{{ user.verification_status }}</span>
@@ -370,7 +410,7 @@
                                 <div class="flex-grow">
                                     <div class="flex items-center gap-2 mb-1">
                                         <h3 class="font-black text-gray-900 text-[16px] truncate">{{ user.name }}</h3>
-                                        <svg v-if="user.verification_status === 'approved'" class="w-4 h-4 text-blue-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        <svg v-if="user.verification_status === 'verified'" class="w-4 h-4 text-blue-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                                     </div>
                                     
                                     <div class="flex items-center gap-1.5 text-gray-500 mb-4">
@@ -455,6 +495,83 @@
                     </div>
                 </div>
 
+                <div v-if="currentTab === 'claims'" class="animate-fade-in w-full">
+                    <div class="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-black text-gray-950 tracking-tight">Claims Manager</h1>
+                            <p class="text-[13px] sm:text-[14px] text-gray-500 mt-1">Track and update the status of claimed auction items.</p>
+                        </div>
+                        
+                        <div class="relative w-full sm:w-80">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            </div>
+                            <input v-model="searchQueryClaims" type="text" class="bg-white border border-gray-200 text-gray-900 text-[13px] rounded-xl focus:ring-[3px] focus:ring-blue-500/10 focus:border-blue-500 block w-full pl-10 p-2.5 font-medium outline-none transition-all shadow-sm" placeholder="Search Reference ID, user...">
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-200/80 rounded-[1.25rem] shadow-sm overflow-hidden">
+                        <div v-if="filteredClaims.length === 0" class="p-16 text-center bg-gray-50">
+                            <svg class="w-8 h-8 text-gray-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                            <p class="text-[14px] text-gray-500 font-medium">No claims records found.</p>
+                        </div>
+
+                        <div v-else class="overflow-x-auto custom-scrollbar">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-50/50 border-b border-gray-200 text-[10px] uppercase tracking-widest text-gray-400 font-black">
+                                        <th class="px-6 py-4 font-black">Reference ID</th>
+                                        <th class="px-6 py-4 font-black">Winner Details</th>
+                                        <th class="px-6 py-4 font-black">Auction Item</th>
+                                        <th class="px-6 py-4 font-black">Final Amount</th>
+                                        <th class="px-6 py-4 font-black">Status</th>
+                                        <th class="px-6 py-4 text-right font-black">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr v-for="claim in filteredClaims" :key="claim.id" class="hover:bg-gray-50/50 transition-colors">
+                                        <td class="px-6 py-4">
+                                            <span class="font-mono font-bold text-[13px] text-gray-900 bg-gray-100 px-2 py-1 rounded-md border border-gray-200">{{ claim.reference_id }}</span>
+                                            <p class="text-[10px] text-gray-400 mt-1 font-bold">{{ formatDate(claim.created_at) }}</p>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <p class="text-[13px] font-bold text-gray-900">{{ claim.user?.name || 'Unknown User' }}</p>
+                                            <p class="text-[11px] text-gray-500">{{ claim.user?.email || 'N/A' }}</p>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <p class="text-[13px] font-bold text-gray-900 truncate max-w-[200px]">{{ claim.auction?.title || 'Unknown Item' }}</p>
+                                            <p class="text-[11px] text-gray-500">LOT #{{ String(claim.auction_id).padStart(4, '0') }}</p>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <p class="text-[14px] font-black text-blue-600">₱{{ formatMoney(claim.amount) }}</p>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest shadow-sm"
+                                                  :class="{
+                                                      'bg-orange-100 text-orange-700 border border-orange-200': claim.status === 'pending',
+                                                      'bg-blue-100 text-blue-700 border border-blue-200': claim.status === 'processing',
+                                                      'bg-green-100 text-green-700 border border-green-200': claim.status === 'completed'
+                                                  }">
+                                                {{ claim.status }}
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right">
+                                            <div class="flex items-center justify-end gap-2">
+                                                <button v-if="claim.status === 'pending'" @click="updateClaimStatus(claim.id, 'processing')" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 text-[11px] font-bold rounded-lg border border-blue-200 transition-colors">
+                                                    Process
+                                                </button>
+                                                <button v-if="claim.status === 'processing'" @click="updateClaimStatus(claim.id, 'completed')" class="px-3 py-1.5 bg-green-50 hover:bg-green-100 text-green-600 text-[11px] font-bold rounded-lg border border-green-200 transition-colors">
+                                                    Complete
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </main>
 
@@ -462,48 +579,76 @@
             <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" @click="closeModal"></div>
             
             <div class="relative bg-white rounded-[1.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.15)] w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+                
                 <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-white shrink-0">
                     <div>
-                        <h2 class="text-lg font-black text-gray-900 tracking-tight">Identity Review: {{ selectedUser.name }}</h2>
+                        <h2 class="text-lg font-black text-gray-900 tracking-tight">Identity Review</h2>
                     </div>
                     <button @click="closeModal" class="p-1.5 text-gray-400 hover:text-gray-900 rounded-md transition-colors outline-none bg-gray-50 border border-gray-200">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
 
-                <div class="p-6 overflow-y-auto bg-gray-50 flex-grow custom-scrollbar">
-                    <div class="bg-white border border-gray-200 rounded-xl p-5 mb-6 shadow-sm flex flex-wrap gap-8 items-center">
-                        <div>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Full Name</p>
-                            <p class="text-[15px] font-black text-gray-900">{{ selectedUser.name }}</p>
+                <div class="p-6 overflow-y-auto bg-gray-50/50 flex-grow custom-scrollbar">
+                    
+                    <div class="bg-white border border-gray-100 rounded-2xl p-4 mb-6 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.02)] flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gray-900 to-gray-800 text-white flex items-center justify-center font-black text-xl shadow-sm">
+                                {{ selectedUser.name.charAt(0) }}
+                            </div>
+                            <div>
+                                <h3 class="text-[16px] font-black text-gray-900 leading-tight">{{ selectedUser.name }}</h3>
+                                <p class="text-[12px] font-medium text-gray-500">{{ selectedUser.email }}</p>
+                            </div>
                         </div>
-                        <div>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Email Address</p>
-                            <p class="text-[15px] font-medium text-gray-700">{{ selectedUser.email }}</p>
-                        </div>
-                        <div>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Requested Role</p>
-                            <p class="text-[15px] font-black text-blue-600 capitalize">{{ selectedUser.role }}</p>
-                        </div>
-                        <div>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Date Joined</p>
-                            <p class="text-[15px] font-medium text-gray-700">{{ formatDate(selectedUser.created_at) }}</p>
+                        <div class="text-right hidden sm:block">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Role Request</p>
+                            <p class="text-[13px] font-black text-blue-600 capitalize">{{ selectedUser.role }}</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-white p-5 rounded-[1.25rem] shadow-sm border border-gray-200 flex flex-col">
-                            <h3 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-4">Government ID</h3>
-                            <div class="aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden flex items-center justify-center border border-gray-200 relative">
-                                <img v-if="selectedUser.id_photo_path" :src="getImagePath(selectedUser.id_photo_path)" class="w-full h-full object-contain" />
-                                <span v-else class="text-[13px] font-medium text-gray-400">No image uploaded</span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                        <div class="bg-white rounded-[1.5rem] shadow-sm border border-gray-200/80 overflow-hidden flex flex-col group">
+                            <div class="px-5 py-4 border-b border-gray-50 bg-white flex justify-between items-center">
+                                <h3 class="text-[12px] font-bold text-gray-800 flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path></svg>
+                                    Government ID
+                                </h3>
+                                <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest bg-gray-100 px-2 py-0.5 rounded-md">Click to Zoom</span>
+                            </div>
+                            <div class="aspect-[4/3] bg-gray-100 relative cursor-pointer overflow-hidden flex items-center justify-center" @click="openZoom(selectedUser.verification_documents?.id_photo)">
+                                <img v-if="selectedUser.verification_documents?.id_photo" :src="getImagePath(selectedUser.verification_documents.id_photo)" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" />
+                                <div v-else class="w-full h-full flex flex-col items-center justify-center text-gray-400">
+                                    <svg class="w-8 h-8 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    <span class="text-[12px] font-medium">Missing Image</span>
+                                </div>
+                                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                    <div class="bg-white/90 backdrop-blur p-3 rounded-full text-gray-900 shadow-xl transform scale-90 group-hover:scale-100 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="bg-white p-5 rounded-[1.25rem] shadow-sm border border-gray-200 flex flex-col">
-                            <h3 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-4">Selfie with ID</h3>
-                            <div class="aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden flex items-center justify-center border border-gray-200 relative">
-                                <img v-if="selectedUser.selfie_photo_path" :src="getImagePath(selectedUser.selfie_photo_path)" class="w-full h-full object-contain" />
-                                <span v-else class="text-[13px] font-medium text-gray-400">No image uploaded</span>
+
+                        <div class="bg-white rounded-[1.5rem] shadow-sm border border-gray-200/80 overflow-hidden flex flex-col group">
+                            <div class="px-5 py-4 border-b border-gray-50 bg-white flex justify-between items-center">
+                                <h3 class="text-[12px] font-bold text-gray-800 flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    Selfie with ID
+                                </h3>
+                                <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest bg-gray-100 px-2 py-0.5 rounded-md">Click to Zoom</span>
+                            </div>
+                            <div class="aspect-[4/3] bg-gray-100 relative cursor-pointer overflow-hidden flex items-center justify-center" @click="openZoom(selectedUser.verification_documents?.selfie_photo)">
+                                <img v-if="selectedUser.verification_documents?.selfie_photo" :src="getImagePath(selectedUser.verification_documents.selfie_photo)" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" />
+                                <div v-else class="w-full h-full flex flex-col items-center justify-center text-gray-400">
+                                    <svg class="w-8 h-8 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    <span class="text-[12px] font-medium">Missing Image</span>
+                                </div>
+                                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                    <div class="bg-white/90 backdrop-blur p-3 rounded-full text-gray-900 shadow-xl transform scale-90 group-hover:scale-100 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -514,7 +659,7 @@
                         <button @click="showRejectReasonUser = true" class="px-6 py-3 border border-red-200 text-red-600 hover:bg-red-50 font-bold rounded-xl text-[13px] transition-colors outline-none">Reject Application</button>
                         <button @click="approveUser(selectedUser.id)" :disabled="actionForm.processing" class="px-6 py-3 bg-gray-900 hover:bg-black text-white font-bold rounded-xl text-[13px] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-colors disabled:opacity-50 outline-none flex items-center gap-2">
                             <span v-if="actionForm.processing">Processing...</span>
-                            <span v-else>Approve Verification</span>
+                            <span v-else>Approve & Verify User</span>
                         </button>
                     </div>
 
@@ -558,11 +703,16 @@
                         <div class="flex flex-col">
                             <h3 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-3 hidden md:block">Item Gallery</h3>
                             
-                            <div class="aspect-[4/3] w-full bg-white rounded-[1.25rem] overflow-hidden border border-gray-200 mb-3 shadow-sm relative group">
-                                <img v-if="activeModalImage" :src="getImagePath(activeModalImage)" class="w-full h-full object-contain bg-gray-50" />
+                            <div class="aspect-[4/3] w-full bg-white rounded-[1.25rem] overflow-hidden border border-gray-200 mb-3 shadow-sm relative group cursor-pointer" @click="openZoom(activeModalImage)">
+                                <img v-if="activeModalImage" :src="getImagePath(activeModalImage)" class="w-full h-full object-contain bg-gray-50 transition-transform duration-500 group-hover:scale-105" />
                                 <div v-else class="w-full h-full flex flex-col items-center justify-center text-gray-400 bg-gray-50">
                                     <svg class="w-10 h-10 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                                     <span class="text-[12px] font-medium">No images provided</span>
+                                </div>
+                                <div v-if="activeModalImage" class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                    <div class="bg-white/90 backdrop-blur p-3 rounded-full text-gray-900 shadow-xl transform scale-90 group-hover:scale-100 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                                    </div>
                                 </div>
                             </div>
 
@@ -573,9 +723,6 @@
                                         :class="activeModalImage === img ? 'border-blue-500 shadow-md scale-[1.05]' : 'border-white hover:border-blue-200 opacity-80 hover:opacity-100 shadow-sm'">
                                     <img :src="getImagePath(img)" class="w-full h-full object-cover" />
                                 </button>
-                            </div>
-                            <div v-else-if="getModalImagesArray().length === 1" class="text-[11px] text-gray-400 font-medium text-center mt-2">
-                                Only 1 photo was uploaded for this item.
                             </div>
                         </div>
 
@@ -621,26 +768,6 @@
                                         <p class="text-[18px] font-bold text-gray-900">₱{{ formatMoney(selectedItem.estimated_price) }}</p>
                                     </div>
                                 </div>
-
-                                <div class="h-px w-full bg-gray-100 mb-5 mt-auto"></div>
-
-                                <div class="grid grid-cols-2 gap-4">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-9 h-9 rounded-full bg-gray-900 text-white flex items-center justify-center font-black text-[14px]">
-                                            {{ selectedItem.seller?.name?.charAt(0) || '?' }}
-                                        </div>
-                                        <div>
-                                            <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Seller</p>
-                                            <p class="text-[13px] font-bold text-gray-900">{{ selectedItem.seller?.name || 'Unknown' }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center gap-3 justify-end text-right">
-                                        <div>
-                                            <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">End Date</p>
-                                            <p class="text-[13px] font-bold text-gray-900">{{ formatDate(selectedItem.end_time) }}</p>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -672,6 +799,15 @@
             </div>
         </div>
 
+        <Transition name="zoom-fade">
+            <div v-if="zoomedImage" class="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md" @click="closeZoom">
+                <button @click="closeZoom" class="absolute top-6 right-6 text-white hover:text-white bg-white/10 hover:bg-white/20 p-2.5 rounded-full transition-colors outline-none backdrop-blur-md z-[210]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <img :src="zoomedImage" class="max-w-[95%] max-h-[95vh] object-contain rounded-lg shadow-2xl transition-transform duration-300 transform scale-100" @click.stop />
+            </div>
+        </Transition>
+
     </div>
 </template>
 
@@ -683,11 +819,14 @@
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+
+.zoom-fade-enter-active, .zoom-fade-leave-active { transition: opacity 0.3s ease; }
+.zoom-fade-enter-from, .zoom-fade-leave-to { opacity: 0; }
 </style>
 
 <script setup>
 import { ref, computed } from 'vue';
-import { useForm, Link } from '@inertiajs/vue3';
+import { useForm, Link, router } from '@inertiajs/vue3';
 
 const props = defineProps({
     auth: Object,
@@ -695,6 +834,7 @@ const props = defineProps({
     pendingAuctions: { type: Array, default: () => [] },
     allUsers: { type: Array, default: () => [] },
     allAuctions: { type: Array, default: () => [] },
+    claims: { type: Array, default: () => [] }, // ADDED: Claims Prop
     stats: { type: Object, default: () => ({}) }
 });
 
@@ -707,10 +847,14 @@ const activeModalImage = ref(null);
 const showRejectReasonUser = ref(false);
 const showRejectReasonItem = ref(false);
 
+// ZOOM STATE
+const zoomedImage = ref(null);
+
 // SEARCH QUERIES
 const searchQueryApprovals = ref('');
 const searchQueryUsers = ref('');
 const searchQueryAuctions = ref('');
+const searchQueryClaims = ref(''); // ADDED: Search for Claims
 
 // COMPUTED FILTERED LISTS
 const filteredPendingAuctions = computed(() => {
@@ -751,11 +895,36 @@ const filteredAllAuctions = computed(() => {
     );
 });
 
+// ADDED: Filtered Claims
+const filteredClaims = computed(() => {
+    if (!searchQueryClaims.value) return props.claims;
+    const q = searchQueryClaims.value.toLowerCase();
+    return props.claims.filter(claim => 
+        claim.reference_id?.toLowerCase().includes(q) ||
+        claim.user?.name?.toLowerCase().includes(q) ||
+        claim.auction?.title?.toLowerCase().includes(q)
+    );
+});
+
+const pendingClaimsCount = computed(() => {
+    return props.claims.filter(c => c.status === 'pending').length;
+});
+
 const getImagePath = (path) => {
     if (!path) return '';
     if (path.startsWith('http')) return path;
     if (path.startsWith('/storage/')) return path;
     return `/storage/${path}`;
+};
+
+// ZOOM METHODS
+const openZoom = (path) => {
+    if (!path) return;
+    zoomedImage.value = getImagePath(path);
+};
+
+const closeZoom = () => {
+    zoomedImage.value = null;
 };
 
 const getModalImagesArray = () => {
@@ -853,6 +1022,15 @@ const confirmRejectItem = (id) => {
     actionForm.post(route('admin.auctions.reject', id), {
         preserveScroll: true,
         onSuccess: () => closeModal()
+    });
+};
+
+// ADDED: Update Claim Status Function
+const updateClaimStatus = (id, newStatus) => {
+    router.post(route('admin.claims.update', id), {
+        status: newStatus
+    }, {
+        preserveScroll: true
     });
 };
 </script>
